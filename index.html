@@ -438,7 +438,7 @@ body { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); backgroun
 .hd { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
 .hd i { width: 100%; max-width: 38px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 16px; font-weight: 800; color: #fff; background: var(--line); font-family: var(--font-body); }
 .hd.on i { background: linear-gradient(135deg, var(--flash-a), var(--flash-b)); box-shadow: 0 3px 0 var(--flash-e); }
-.hd.goal i { background: linear-gradient(135deg, #ffcf4a, #f08a1c); box-shadow: 0 3px 0 #b8620f; }
+.hd.full i { background: linear-gradient(135deg, #ffcf4a, #f08a1c); box-shadow: 0 3px 0 #b8620f; }
 .hd.today i { outline: 3px solid var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
 .hd.today { color: var(--accent); font-weight: 700; }
 .hero { position: relative; overflow: hidden; }
@@ -1329,7 +1329,7 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
     for (i = 6; i >= 0; i--) {
       var k = dayStr(-i), v = (save.days && save.days[k]) || 0, lab = "\u00B7";
       try { lab = WD[new Date(k + "T12:00:00").getDay()] || "\u00B7"; } catch (e) {}
-      var cls = "hd" + (v > 0 ? " on" : "") + (v >= goal ? " goal" : "") + (i === 0 ? " today" : "");
+      var cls = "hd" + (v > 0 ? " on" : "") + (v >= goal ? " full" : "") + (i === 0 ? " today" : "");
       out += '<div class="' + cls + '"><i>' + (v >= goal ? "\u2605" : v > 0 ? "\u2713" : "") + "</i><span>" + lab + "</span></div>";
     }
     $("homeWeek").innerHTML = out;
