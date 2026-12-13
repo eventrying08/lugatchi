@@ -1,0 +1,100 @@
+===== UZ =====
+NOMI / TITLE (26/30):
+Lug'atchi: ingliz so'zlari
+
+QISQA TAVSIF / SHORT (71/80):
+Ingliz so'zlarini o'yin orqali o'rganing: talaffuz, test va takrorlash.
+
+TO'LIQ TAVSIF / FULL (1141/4000):
+Lug'atchi: ingliz tili so'zlarini oson va qiziqarli o'rganish ilovasi. Robot do'stingiz Lug'i har kuni sizga yo'ldosh bo'ladi.
+
+NIMALAR BOR
+• 1000 dan ortiq so'z: oila, ovqat, sayohat, ish, sog'liq, texnologiya va boshqa 16 ta mavzu
+• Eng ko'p ishlatiladigan 82 ta fe'l alohida bo'limda
+• A1 dan B2 gacha darajalar: o'zingizga mos so'zlardan boshlang
+• Amerika talaffuzidagi ovoz: har bir so'z va gap uchun, sekin rejim bilan
+• Har bir so'zda misol gap va o'zbekcha tarjima
+• Interval takrorlash: ilova so'zni unutishga yaqin paytda eslatadi
+• Haqiqatan bilasizmi? Siz "bilaman" bosgan so'zlardan qisqa tekshiruv testi
+
+QANDAY O'RGANILADI
+• O'rganish yo'li: har darsda 6 ta so'zni juftlaysiz, osondan murakkabga
+• Flashcard, test, rasm bo'yicha topish, eshitib yozish
+• O'yinlar: so'z juftlash, tezlik raundi, bot bilan duel
+• Kunlik maqsad, ketma-ket kunlar (streak), XP ballar va nishonlar
+
+QULAYLIKLAR
+• Ro'yxatdan o'tish shart emas
+• Natijalaringiz qurilmangizda saqlanadi
+• Qorong'i va yorug' mavzu
+• Internetsiz ham ishlaydi (birinchi yuklashdan keyin)
+
+Bugun 10 daqiqa: haftasiga 70 daqiqa va oyiga yuzlab yangi so'zlar. Boshlaymizmi?
+
+
+===== EN =====
+NOMI / TITLE (24/30):
+Lug'atchi: English Words
+
+QISQA TAVSIF / SHORT (69/80):
+Learn English words with audio, quizzes, games and spaced repetition.
+
+TO'LIQ TAVSIF / FULL (1054/4000):
+Lug'atchi is a fun, simple way to learn English vocabulary, made for Uzbek speakers. Your robot buddy Lug'i keeps you company every day.
+
+WHAT'S INSIDE
+• 1,000+ words across 16 topics: family, food, travel, work, health, tech and more
+• The 82 most useful English verbs in their own section
+• CEFR levels A1 to B2: start with words that fit you
+• American English audio for every word and sentence, with a slow mode
+• Example sentence and Uzbek translation for each word
+• Spaced repetition: the app reminds you just before you forget
+• "Do you really know it?" A short check quiz on the words you marked as known
+
+HOW YOU LEARN
+• Learning path: match 6 words per lesson, from easy to hard
+• Flashcards, multiple choice, picture quiz and listen-and-type
+• Games: word match, speed round, duel against a bot
+• Daily goal, streaks, XP and badges
+
+GOOD TO KNOW
+• No sign-up needed
+• Your progress is stored on your device
+• Light and dark theme
+• Works offline after the first load
+
+10 minutes a day adds up to hundreds of new words a month. Ready to start?
+
+
+===== RU =====
+NOMI / TITLE (28/30):
+Lug'atchi: слова английского
+
+QISQA TAVSIF / SHORT (64/80):
+Учите английские слова: озвучка, тесты, игры и умное повторение.
+
+TO'LIQ TAVSIF / FULL (1118/4000):
+Lug'atchi: простой и увлекательный способ учить английские слова. Робот Lug'i поддерживает вас каждый день. Интерфейс на узбекском языке.
+
+ЧТО ВНУТРИ
+• Более 1000 слов по 16 темам: семья, еда, путешествия, работа, здоровье, технологии и другие
+• 82 самых полезных английских глагола в отдельном разделе
+• Уровни A1–B2: начните со слов, которые подходят именно вам
+• Американское произношение для каждого слова и предложения, есть медленный режим
+• Пример предложения и перевод на узбекский к каждому слову
+• Интервальное повторение: приложение напоминает слово перед тем, как вы его забудете
+• «Вы действительно знаете?»: короткая проверка слов, которые вы отметили как известные
+
+КАК УЧИТЬСЯ
+• Путь обучения: в каждом уроке сопоставляете 6 слов, от простых к сложным
+• Карточки, тесты, угадывание по картинке, запись на слух
+• Игры: поиск пар, скоростной раунд, дуэль с ботом
+• Дневная цель, серии дней, очки опыта и значки
+
+УДОБНО
+• Регистрация не нужна
+• Прогресс хранится на вашем устройстве
+• Светлая и тёмная тема
+• Работает без интернета после первой загрузки
+
+10 минут в день: сотни новых слов в месяц. Начнём?
