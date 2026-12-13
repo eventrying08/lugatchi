@@ -1118,7 +1118,7 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
       window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
     } catch (e) { toast("Bu qurilmada ovoz ishlamadi."); }
   }
-  function rateNow() { return save.settings.speed === "slow" ? 0.75 : 1; }
+  function rateNow() { return save.settings.speed === "slow" ? 0.66 : 0.85; }
   function playB64(b64, rate, onFail) {
     try {
       if (player) player.pause();
@@ -1730,7 +1730,7 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
   $("lCheck").addEventListener("click", function () { listenCheck(false); });
   $("lSkip").addEventListener("click", function () { listenCheck(true); });
   $("lInput").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); listenCheck(false); } });
-  $("lSlow").addEventListener("click", function () { if (S) sayWord(S.queue[S.pos], 0.7); });
+  $("lSlow").addEventListener("click", function () { if (S) sayWord(S.queue[S.pos], 0.62); });
 
   /* shared session controls */
   $("session").addEventListener("click", function (e) {
@@ -1739,7 +1739,7 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
     var w = S.queue[S.pos]; if (!w) return;
     var kind = b.getAttribute("data-say");
     pulse(b);
-    if (kind === "ex") saySentence(w); else if (kind === "slow") sayWord(w, 0.7); else sayWord(w);
+    if (kind === "ex") saySentence(w); else if (kind === "slow") sayWord(w, 0.62); else sayWord(w);
   });
   $("hardBtn").addEventListener("click", function () {
     if (!S) return;
