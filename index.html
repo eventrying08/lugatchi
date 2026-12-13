@@ -521,6 +521,14 @@ body { background:
 .ans.no { border-width: 2px; }
 .opt { border-radius: 18px; }
 .profile-hero, .pcard { box-shadow: 0 18px 40px -18px rgba(90, 60, 220, .6); }
+
+/* ---- palette v2: matches the logo (indigo + orange) ---- */
+:root { --bg: #f2f4fc; --fg: #141a3d; --muted: #5a648f; --line: #d9def2; --accent: #3a4fd6; --accent-soft: #e3e7ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b1130; --surface: #141c45; --fg: #eaf0ff; --muted: #9aa8d6; --line: #28336b; --accent: #8397ff; --accent-fg: #0b1030; --accent-soft: #1f2a66; } }
+:root[data-theme="dark"] { --bg: #0b1130; --surface: #141c45; --fg: #eaf0ff; --muted: #9aa8d6; --line: #28336b; --accent: #8397ff; --accent-fg: #0b1030; --accent-soft: #1f2a66; }
+.hero { background: linear-gradient(140deg, #5b7bff 0%, #4a3fe0 50%, #7a35c4 100%) !important; box-shadow: 0 18px 40px -18px rgba(70, 60, 210, .7) !important; }
+.hero .cta b { color: #1e2a8a; } .hero .cta span { color: #5560b0; } .hero .cta::after { color: #4a3fe0; }
+.brand { background: linear-gradient(90deg, var(--fg), color-mix(in srgb, var(--accent) 85%, var(--fg))); -webkit-background-clip: text; background-clip: text; color: transparent; }
 </style>
 
 <div class="wrap">
