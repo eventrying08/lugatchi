@@ -869,7 +869,7 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
   /* ---------- saved state ---------- */
   var save = {
     cards: {}, streak: 0, last: "", today: { d: "", n: 0, xp: 0, goalDone: false }, custom: [], hard: {},
-    xp: 0, freezes: 1, days: {}, quests: { d: "", items: [] }, badges: {}, path: {}, wotd: { d: "", got: false },
+    xp: 0, freezes: 1, days: {}, quests: { d: "", items: [] }, badges: {}, path: {}, pending: [], wotd: { d: "", got: false },
     stats: { correct: 0, picOk: 0, listenOk: 0, games: 0, bestSpeed: 0, bestMatch: 0, duels: 0, duelWins: 0, botLvl: 0 },
     settings: { speed: "normal", mode: "mix", level: "all", myLevel: "", skipped: false, goal: "50", sound: "on", name: "", avatar: "", duelLevel: "auto" }
   };
@@ -877,7 +877,7 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
     var raw = localStorage.getItem(KEY);
     if (raw) {
       var o = JSON.parse(raw);
-      ["cards", "streak", "last", "today", "custom", "hard", "xp", "freezes", "quests", "badges", "wotd", "stats", "days", "path"].forEach(function (k) { if (o[k] !== undefined) save[k] = o[k]; });
+      ["cards", "streak", "last", "today", "custom", "hard", "xp", "freezes", "quests", "badges", "wotd", "stats", "days", "path", "pending"].forEach(function (k) { if (o[k] !== undefined) save[k] = o[k]; });
       save.settings = Object.assign(save.settings, o.settings || {});
       save.stats = Object.assign({ correct: 0, picOk: 0, listenOk: 0, games: 0, bestSpeed: 0, bestMatch: 0, duels: 0, duelWins: 0, botLvl: 0 }, save.stats);
     } else {
@@ -1553,7 +1553,7 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
     $("sCount").textContent = (S.pos + 1) + " / " + S.queue.length;
     $("sBar").style.width = (S.pos / S.queue.length * 100) + "%";
     ["fPic", "bPic", "qPic", "lPic"].forEach(function (id) { var e = $(id); try { e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); } catch (x) {} });
-    var mode = S.kind === "place" ? "place" : modeFor(w);
+    var mode = S.kind === "place" ? "place" : (inVerify() ? "quiz" : modeFor(w));
     S.mode = mode;
     $("stFlash").hidden = mode !== "flash";
     $("stQuiz").hidden = !(mode === "quiz" || mode === "pic" || mode === "place");
@@ -1583,7 +1583,37 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
   }
   function advance() {
     S.pos++;
-    if (S.pos >= S.queue.length) finish(); else showItem();
+    if (S.pos >= S.queue.length) { if (startVerify()) showItem(); else finish(); } else showItem();
+  }
+  /* "I know it" check: quiz a few of the words the learner claimed to know */
+  var VERIFY_MIN = 4, VERIFY_MAX = 5;
+  function inVerify() { return !!S && S.vStart != null && S.pos >= S.vStart; }
+  function startVerify() {
+    if (!S || S.vStart != null || S.kind === "place" || S.kind === "game") return false;
+    var all = allWords(), byEn = {};
+    all.forEach(function (w) { byEn[w.en] = w; });
+    var list = (save.pending || []).filter(function (en) { return byEn[en] && save.cards[en] && !isMastered(byEn[en]); });
+    save.pending = (save.pending || []).filter(function (en) { return byEn[en]; });
+    if (list.length < VERIFY_MIN) return false;
+    list.sort(function (a, b) { return ((save.cards[b].lapse || 0) - (save.cards[a].lapse || 0)) || (Math.random() - 0.5); });
+    var pick = shuffle(list.slice(0, VERIFY_MAX).map(function (en) { return byEn[en]; }));
+    save.pending = save.pending.filter(function (en) { return list.slice(0, VERIFY_MAX).indexOf(en) < 0; });
+    persist();
+    S.vStart = S.queue.length;
+    pick.forEach(function (w) { S.queue.push(w); });
+    toast("Tekshiruv: bilaman degan so'zlaringizdan " + pick.length + " tasi.");
+    return true;
+  }
+  function recordVerify(w, ok) {
+    if (S.answered) return false;
+    S.answered = true;
+    if (ok) { reward(true, true, "quiz", null); S.vOk = (S.vOk || 0) + 1; }
+    else {
+      grade(w.en, false); SFX.bad(); S.no++;
+      if (S.missed.indexOf(w) < 0) S.missed.push(w);
+    }
+    refreshHard(w);
+    return true;
   }
   function refreshHard(w) {
     var on = !!save.hard[w.en], b = $("hardBtn");
@@ -1625,7 +1655,13 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
   function flip() { $("card").classList.toggle("flipped"); }
   $("card").addEventListener("click", function (e) { if (e.target.closest("button")) return; flip(); });
   $("card").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
-  $("yes").addEventListener("click", function () { if (record(S.queue[S.pos], true)) advance(); });
+  $("yes").addEventListener("click", function () {
+    var w = S.queue[S.pos];
+    if (record(w, true)) {
+      if (S.mode === "flash" && save.pending.indexOf(w.en) < 0) { save.pending.push(w.en); persist(); }
+      advance();
+    }
+  });
   $("no").addEventListener("click", function () {
     if (!record(S.queue[S.pos], false)) return;
     $("card").classList.add("flipped");
@@ -1636,7 +1672,8 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
   function renderQuiz(w, mode) {
     var isPic = mode === "pic", isPlace = mode === "place", key = isPic ? "en" : "uz";
     $("qFb").hidden = true;
-    $("qLabel").textContent = isPic ? "Rasmga mos inglizcha so'zni toping" : (isPlace ? "Savol " + (S.pos + 1) + " / " + S.queue.length + ": tarjimasini toping" : "Tarjimasini toping");
+    var ver = inVerify();
+    $("qLabel").textContent = ver ? "Tekshiruv: haqiqatan bilasizmi? Tarjimasini toping" : isPic ? "Rasmga mos inglizcha so'zni toping" : (isPlace ? "Savol " + (S.pos + 1) + " / " + S.queue.length + ": tarjimasini toping" : "Tarjimasini toping");
     $("qPic").textContent = isPic ? w.pic : ""; $("qPic").hidden = !isPic;
     $("qWord").hidden = isPic; $("qWord").textContent = w.en; $("qWord").className = "word sm" + (w.phrase ? " ph" : "");
     $("qIpa").hidden = isPic || !w.ipa; $("qIpa").textContent = w.ipa;
@@ -1645,7 +1682,7 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
     var opts = shuffle(distract(w, key, 3).concat([w]));
     $("qOpts").innerHTML = opts.map(function (o) {
       return '<button type="button" class="opt" data-v="' + esc(o.en) + '">' + esc(o[key]) + "</button>";
-    }).join("") + (isPlace ? '<button type="button" class="opt skip" data-v="">Bilmayman</button>' : "");
+    }).join("") + (isPlace ? '<button type="button" class="opt skip" data-v="">Bilmayman</button>' : "") + (ver ? '<button type="button" class="opt skip" data-v="__skip">Testni o\'tkazib yuborish</button>' : "");
   }
   $("qOpts").addEventListener("click", function (e) {
     var b = e.target.closest(".opt");
@@ -1658,12 +1695,13 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
       if (S.pos >= S.queue.length) finishPlace(); else showItem();
       return;
     }
-    if (!record(w, ok)) return;
+    if (b.getAttribute("data-v") === "__skip") { S.answered = true; finish(); return; }
+    if (!(inVerify() ? recordVerify(w, ok) : record(w, ok))) return;
     Array.prototype.forEach.call($("qOpts").children, function (x) {
       x.disabled = true;
       if (x.getAttribute("data-v") === w.en) x.classList.add("ok"); else if (x === b) x.classList.add("bad");
     });
-    $("qFb").innerHTML = fbHtml(w, ok); $("qFb").hidden = false;
+    $("qFb").innerHTML = fbHtml(w, ok) + (inVerify() && !ok ? '<div class="ex-uz">Bu so\'zni yana bir bor takrorlaymiz.</div>' : ""); $("qFb").hidden = false;
     $("next").hidden = false;
     sayWord(w, null, true);
   });
@@ -1730,6 +1768,7 @@ var PHRASES = [{"id": "ph_greet", "name": "Salomlashish", "sub": "Tanishuv va xa
       $("dNote").textContent = "Hali takrorlash kerak bo'lgan so'zlar: " + dueCount() + " ta.";
     }
     $("dNote").textContent = "+" + (S.xp || 0) + " XP. " + $("dNote").textContent;
+    if (S.vStart != null) { var vn = S.queue.length - S.vStart; $("dNote").textContent += " Tekshiruv: " + (S.vOk || 0) + " / " + vn + " so'z to'g'ri."; }
     $("again").textContent = "Yana mashq qilish"; $("again").hidden = false; $("changeMode").hidden = false;
     show("done");
   }
